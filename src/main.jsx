@@ -13,7 +13,7 @@ const money = n => 'UGX ' + Number(n||0).toLocaleString('en-US');
 function App(){
  const [page,setPage]=useState('Overview'),[menu,setMenu]=useState(false),[query,setQuery]=useState(''),[sortBy,setSortBy]=useState('new-old');
  const [products,setProducts]=useState(()=>JSON.parse(localStorage.getItem('aes_products')||'null')||starter);
- const [categories,setCategories]=useState(()=>{const saved=JSON.parse(localStorage.getItem('aes_categories')||'[]');return [...new Set([...saved,...(JSON.parse(localStorage.getItem('aes_products')||'null')||starter).map(p=>p.category).filter(Boolean)])].sort((a,b)=>a.localeCompare(b))});
+ const [categories,setCategories]=useState(()=>{const saved=JSON.parse(localStorage.getItem('aes_categories')||'[]');const cleaned=[...new Set([...saved,...(JSON.parse(localStorage.getItem('aes_products')||'null')||starter).map(p=>p.category).filter(Boolean)])].filter(category=>category!=='TV').sort((a,b)=>a.localeCompare(b));localStorage.setItem('aes_categories',JSON.stringify(cleaned));return cleaned;});
  const [sales,setSales]=useState(()=>JSON.parse(localStorage.getItem('aes_sales')||'[]'));
  const [role,setRole]=useState('Owner'),[showAdd,setShowAdd]=useState(false),[showSale,setShowSale]=useState(false);
  const [form,setForm]=useState({name:'',sku:'',category:'General',size:'',price:'',cost:'',stock:''});
